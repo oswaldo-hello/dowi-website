@@ -1,0 +1,974 @@
+
+/* =========================================
+   DOWI — DESIGN SYSTEM
+========================================= */
+
+:root {
+    --background: #faf9f6;
+    --surface: #ffffff;
+    --text: #252421;
+    --text-secondary: #77746e;
+    --accent: #d98d77;
+    --accent-dark: #bd705b;
+    --accent-light: #f4e3dc;
+    --sage: #dfe8dc;
+    --border: #e9e6df;
+
+    --font-main: "Segoe UI", Arial, sans-serif;
+
+    --radius-large: 28px;
+    --radius-medium: 18px;
+    --radius-small: 12px;
+
+    --shadow-soft: 0 15px 50px rgba(40, 35, 30, 0.06);
+}
+
+
+/* =========================================
+   RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-main);
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+}
+
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.navbar {
+    width: 100%;
+    padding: 24px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.logo-icon {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--accent);
+    color: white;
+    border-radius: 12px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.nav-links {
+    display: flex;
+    gap: 38px;
+    align-items: center;
+}
+
+.nav-links a {
+    color: var(--text-secondary);
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--text);
+}
+
+.nav-button {
+    padding: 12px 20px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    font-size: 13px;
+    transition: all 0.3s;
+}
+
+.nav-button:hover {
+    background: var(--text);
+    color: white;
+    border-color: var(--text);
+}
+
+
+/* =========================================
+   HERO
+========================================= */
+
+.hero {
+    min-height: 650px;
+    padding: 90px 8% 100px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.hero-content {
+    max-width: 570px;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent-dark);
+    background: var(--accent-light);
+    padding: 9px 15px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+.hero h1 {
+    font-size: clamp(60px, 7vw, 100px);
+    line-height: 0.98;
+    letter-spacing: -6px;
+    margin: 30px 0;
+    font-weight: 700;
+}
+
+.hero h1 span {
+    color: var(--accent);
+}
+
+.hero-description {
+    max-width: 470px;
+    color: var(--text-secondary);
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 35px;
+}
+
+.button-primary {
+    display: inline-block;
+    padding: 15px 24px;
+    background: var(--text);
+    color: white;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.button-primary:hover {
+    background: var(--accent-dark);
+    transform: translateY(-3px);
+}
+
+.button-secondary {
+    font-size: 14px;
+    color: var(--text-secondary);
+    transition: color 0.3s;
+}
+
+.button-secondary:hover {
+    color: var(--text);
+}
+
+.hero-note {
+    margin-top: 35px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: #8aaf85;
+    border-radius: 50%;
+}
+
+
+/* =========================================
+   HERO VISUAL
+========================================= */
+
+.hero-visual {
+    min-height: 450px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.visual-circle {
+    position: absolute;
+    border-radius: 50%;
+}
+
+.circle-one {
+    width: 390px;
+    height: 390px;
+    background: #f2e7dc;
+}
+
+.circle-two {
+    width: 290px;
+    height: 290px;
+    background: #e8d4c7;
+    opacity: 0.6;
+}
+
+.visual-center {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 65px;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 20px 60px rgba(217, 141, 119, 0.25);
+    animation: pulse 4s ease-in-out infinite;
+}
+
+.floating-card {
+    background: white;
+    position: absolute;
+    z-index: 3;
+    border-radius: 20px;
+    box-shadow: var(--shadow-soft);
+}
+
+.card-memory {
+    width: 280px;
+    top: 45px;
+    left: 0;
+    padding: 22px;
+    transform: rotate(-5deg);
+    animation: float 6s ease-in-out infinite;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.card-icon {
+    font-size: 20px;
+    color: var(--accent);
+}
+
+.card-memory > p {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.6;
+    margin: 18px 0;
+}
+
+.memory-footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--text-secondary);
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+}
+
+.card-ai {
+    width: 260px;
+    bottom: 50px;
+    right: 0;
+    padding: 18px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    transform: rotate(4deg);
+    animation: float-reverse 7s ease-in-out infinite;
+}
+
+.ai-avatar {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    background: var(--accent);
+    color: white;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 20px;
+}
+
+.card-ai strong {
+    font-size: 13px;
+}
+
+.card-ai p {
+    color: var(--text-secondary);
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+
+/* =========================================
+   INTRO SECTION
+========================================= */
+
+.intro-section {
+    padding: 130px 8%;
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 0.6fr 1.4fr;
+    gap: 60px;
+}
+
+.section-label {
+    color: var(--accent-dark);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.intro-content h2 {
+    font-size: clamp(35px, 4vw, 55px);
+    line-height: 1.2;
+    letter-spacing: -2px;
+    max-width: 850px;
+}
+
+.intro-content h2 span {
+    color: var(--accent);
+}
+
+.intro-content p {
+    margin-top: 30px;
+    max-width: 650px;
+    color: var(--text-secondary);
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+
+/* =========================================
+   HOW IT WORKS
+========================================= */
+
+.how-section {
+    padding: 120px 8%;
+    background: #f2f0eb;
+}
+
+.section-title {
+    font-size: clamp(40px, 5vw, 65px);
+    letter-spacing: -3px;
+    line-height: 1.15;
+    margin: 30px 0 70px;
+}
+
+.section-title span {
+    color: var(--accent);
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.step-card {
+    background: white;
+    padding: 35px;
+    border-radius: var(--radius-large);
+    min-height: 320px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.step-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-soft);
+}
+
+.step-number {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.step-icon {
+    font-size: 35px;
+    margin: 30px 0 20px;
+}
+
+.step-card h3 {
+    font-size: 21px;
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
+}
+
+.step-card p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   FEATURES
+========================================= */
+
+.features-section {
+    padding: 130px 8%;
+}
+
+.features-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 30px;
+    margin: 30px 0 60px;
+}
+
+.features-header h2 {
+    font-size: clamp(40px, 5vw, 65px);
+    line-height: 1.15;
+    letter-spacing: -3px;
+}
+
+.features-header h2 span {
+    color: var(--accent);
+}
+
+.features-header > p {
+    color: var(--text-secondary);
+    max-width: 280px;
+    font-size: 14px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.feature-card {
+    padding: 35px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-large);
+    background: white;
+    transition: transform 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+}
+
+.feature-large {
+    grid-row: span 2;
+}
+
+.feature-tag {
+    color: var(--accent-dark);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+
+/* FEATURE ART */
+
+.feature-art {
+    min-height: 220px;
+    margin: 25px 0;
+    border-radius: 20px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.memory-art {
+    background: #f2e7dc;
+    min-height: 480px;
+}
+
+.memory-art-card {
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    width: 220px;
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+    transform: rotate(-7deg);
+}
+
+.memory-art-card span {
+    color: var(--accent);
+    font-size: 50px;
+}
+
+.memory-art-card p {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-top: 15px;
+}
+
+.plan-art {
+    background: #e3eade;
+}
+
+.plan-pill {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    background: white;
+    padding: 10px 15px;
+    border-radius: 50px;
+    font-size: 11px;
+}
+
+.plan-circle {
+    width: 100px;
+    height: 100px;
+    background: #a7bca1;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 45px;
+}
+
+.connection-art {
+    background: #f1e5e9;
+}
+
+.connection-node {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    position: absolute;
+}
+
+.node-a {
+    left: 20%;
+    top: 30%;
+    color: var(--accent);
+}
+
+.node-b {
+    right: 20%;
+    top: 25%;
+    color: #9c8bbd;
+}
+
+.node-c {
+    bottom: 20%;
+    left: 45%;
+    color: #d4a46c;
+}
+
+.feature-card h3 {
+    font-size: 23px;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+}
+
+.feature-card > p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   CTA
+========================================= */
+
+.cta-section {
+    padding: 100px 8%;
+    background: #282622;
+    color: white;
+    text-align: center;
+    border-radius: 40px;
+    margin: 30px 5%;
+}
+
+.cta-content {
+    max-width: 750px;
+    margin: auto;
+}
+
+.cta-section .eyebrow {
+    background: rgba(255, 255, 255, 0.1);
+    color: #f0c3b3;
+}
+
+.cta-section h2 {
+    font-size: clamp(40px, 5vw, 65px);
+    letter-spacing: -3px;
+    line-height: 1.2;
+    margin: 30px 0;
+}
+
+.cta-section h2 span {
+    color: #e4a48f;
+}
+
+.cta-section p {
+    color: #b8b6b0;
+    max-width: 500px;
+    margin: 0 auto 35px;
+    line-height: 1.8;
+}
+
+.cta-section .button-primary {
+    background: var(--accent);
+}
+
+.cta-section .button-primary:hover {
+    background: white;
+    color: var(--text);
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer {
+    padding: 40px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--border);
+}
+
+.footer p {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.footer-copy {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-15px) rotate(-3deg);
+    }
+}
+
+@keyframes float-reverse {
+    0%, 100% {
+        transform: translateY(0) rotate(4deg);
+    }
+
+    50% {
+        transform: translateY(12px) rotate(6deg);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+
+/* =========================================
+   RESPONSIVE — TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .hero {
+        gap: 30px;
+    }
+
+    .hero h1 {
+        font-size: 75px;
+    }
+
+    .circle-one {
+        width: 320px;
+        height: 320px;
+    }
+
+    .circle-two {
+        width: 230px;
+        height: 230px;
+    }
+
+    .card-memory {
+        width: 240px;
+    }
+
+    .card-ai {
+        width: 230px;
+    }
+
+    .intro-section {
+        gap: 30px;
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE — MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+
+    .navbar {
+        padding: 20px 6%;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .nav-button {
+        padding: 10px 15px;
+        font-size: 12px;
+    }
+
+
+    /* HERO */
+
+    .hero {
+        padding: 60px 6% 70px;
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .hero h1 {
+        font-size: 65px;
+        letter-spacing: -4px;
+    }
+
+    .hero-description {
+        font-size: 15px;
+    }
+
+    .hero-visual {
+        min-height: 370px;
+        margin-top: 20px;
+    }
+
+    .circle-one {
+        width: 290px;
+        height: 290px;
+    }
+
+    .circle-two {
+        width: 210px;
+        height: 210px;
+    }
+
+    .visual-center {
+        width: 110px;
+        height: 110px;
+        font-size: 50px;
+    }
+
+    .card-memory {
+        width: 220px;
+        top: 15px;
+        left: -5px;
+    }
+
+    .card-ai {
+        width: 220px;
+        bottom: 20px;
+        right: -5px;
+    }
+
+
+    /* INTRO */
+
+    .intro-section {
+        padding: 80px 6%;
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .intro-content h2 {
+        font-size: 38px;
+    }
+
+
+    /* HOW */
+
+    .how-section {
+        padding: 80px 6%;
+    }
+
+    .section-title {
+        font-size: 43px;
+        margin-bottom: 45px;
+    }
+
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .step-card {
+        min-height: auto;
+    }
+
+
+    /* FEATURES */
+
+    .features-section {
+        padding: 80px 6%;
+    }
+
+    .features-header {
+        display: block;
+    }
+
+    .features-header h2 {
+        font-size: 43px;
+    }
+
+    .features-header > p {
+        margin-top: 20px;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-large {
+        grid-row: auto;
+    }
+
+    .memory-art {
+        min-height: 300px;
+    }
+
+
+    /* CTA */
+
+    .cta-section {
+        margin: 15px 4%;
+        padding: 70px 7%;
+        border-radius: 30px;
+    }
+
+    .cta-section h2 {
+        font-size: 43px;
+    }
+
+
+    /* FOOTER */
+
+    .footer {
+        padding: 30px 6%;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .footer p {
+        display: none;
+    }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 400px) {
+
+    .hero h1 {
+        font-size: 56px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero-visual {
+        min-height: 330px;
+    }
+
+    .card-memory {
+        width: 200px;
+    }
+
+    .card-ai {
+        width: 200px;
+    }
+
+    .cta-section h2 {
+        font-size: 36px;
+    }
+
+}
